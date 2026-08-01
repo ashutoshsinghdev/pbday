@@ -186,6 +186,52 @@
       color: var(--lavender);
     }
 
+    /* Countdown */
+    .countdown-section {
+      margin-bottom: 28px;
+    }
+    .countdown-label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .countdown-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cbox {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(180,141,232,0.08);
+      border: 1px solid rgba(180,141,232,0.18);
+      border-radius: 12px;
+      padding: 14px 18px;
+      min-width: 64px;
+    }
+    .cbox-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--lavender), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .cbox-unit {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     /* Glow orbs */
     .orb {
       position: fixed;
@@ -211,23 +257,39 @@
   <div class="confetti-wrap" id="confetti"></div>
 
   <!-- Card -->
-  <div class="card">
-    <span class="cake">🎂</span>
-    <p class="eyebrow">Today is your day</p>
-    <h1>Happy Birthday,</h1>
+  <div class="card" id="card">
+    <span class="cake" id="cake">🎂</span>
+    <p class="eyebrow" id="eyebrow">loading...</p>
+    <h1 id="heading"></h1>
     <span class="name">Paridhi</span>
     <div class="divider"></div>
-    <p class="message">
-      Wishing you a day as bright and beautiful as you are.<br>
-      May this year bring you endless joy, big dreams,<br>
-      and every reason to smile. 🌸
-    </p>
-    <div class="wish-row">
-      <div class="wish"><span class="wish-icon">✨</span><span class="wish-label">Magic</span></div>
-      <div class="wish"><span class="wish-icon">🌺</span><span class="wish-label">Joy</span></div>
-      <div class="wish"><span class="wish-icon">💫</span><span class="wish-label">Dreams</span></div>
-      <div class="wish"><span class="wish-icon">🎁</span><span class="wish-label">Surprises</span></div>
+
+    <!-- Countdown block (shown before/after birthday) -->
+    <div class="countdown-section" id="countdown-section" style="display:none">
+      <p class="countdown-label" id="countdown-label">Birthday in</p>
+      <div class="countdown-boxes">
+        <div class="cbox"><span class="cbox-num" id="cd-days">00</span><span class="cbox-unit">Days</span></div>
+        <div class="cbox"><span class="cbox-num" id="cd-hours">00</span><span class="cbox-unit">Hours</span></div>
+        <div class="cbox"><span class="cbox-num" id="cd-mins">00</span><span class="cbox-unit">Mins</span></div>
+        <div class="cbox"><span class="cbox-num" id="cd-secs">00</span><span class="cbox-unit">Secs</span></div>
+      </div>
     </div>
+
+    <!-- Birthday message (shown on Aug 2) -->
+    <div id="bday-section" style="display:none">
+      <p class="message">
+        Wishing you a day as bright and beautiful as you are.<br>
+        May this year bring you endless joy, big dreams,<br>
+        and every reason to smile. 🌸
+      </p>
+      <div class="wish-row">
+        <div class="wish"><span class="wish-icon">✨</span><span class="wish-label">Magic</span></div>
+        <div class="wish"><span class="wish-icon">🌺</span><span class="wish-label">Joy</span></div>
+        <div class="wish"><span class="wish-icon">💫</span><span class="wish-label">Dreams</span></div>
+        <div class="wish"><span class="wish-icon">🎁</span><span class="wish-label">Surprises</span></div>
+      </div>
+    </div>
+
     <p class="from">With love, <span>your bhai 💜</span></p>
   </div>
 
@@ -265,6 +327,73 @@
       `;
       confettiEl.appendChild(c);
     }
+
+    // ── Countdown Logic ──
+    const BDAY_MONTH = 8; // August (1-indexed)
+    const BDAY_DAY   = 2;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function getNextBirthday() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), BDAY_MONTH - 1, BDAY_DAY, 0, 0, 0, 0);
+      // If today is already past Aug 2, push to next year
+      if (now >= new Date(now.getFullYear(), BDAY_MONTH - 1, BDAY_DAY + 1, 0, 0, 0, 0)) {
+        target = new Date(now.getFullYear() + 1, BDAY_MONTH - 1, BDAY_DAY, 0, 0, 0, 0);
+      }
+      return target;
+    }
+
+    function isBirthday() {
+      const now = new Date();
+      return now.getMonth() + 1 === BDAY_MONTH && now.getDate() === BDAY_DAY;
+    }
+
+    function updateUI() {
+      const now = new Date();
+      const heading   = document.getElementById('heading');
+      const eyebrow   = document.getElementById('eyebrow');
+      const cake      = document.getElementById('cake');
+      const cdSection = document.getElementById('countdown-section');
+      const bdaySection = document.getElementById('bday-section');
+      const cdLabel   = document.getElementById('countdown-label');
+
+      if (isBirthday()) {
+        // 🎉 It's her birthday!
+        eyebrow.textContent   = 'Today is your day';
+        heading.textContent   = 'Happy Birthday,';
+        cake.textContent      = '🎂';
+        cdSection.style.display   = 'none';
+        bdaySection.style.display = 'block';
+      } else {
+        // Countdown mode
+        const target = getNextBirthday();
+        const diff   = target - now;
+
+        const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('cd-days').textContent  = pad(days);
+        document.getElementById('cd-hours').textContent = pad(hours);
+        document.getElementById('cd-mins').textContent  = pad(mins);
+        document.getElementById('cd-secs').textContent  = pad(secs);
+
+        // Label changes based on timing
+        const isToday = now.getMonth() + 1 === BDAY_MONTH && now.getDate() === BDAY_DAY - 1;
+        cdLabel.textContent = days === 0 ? 'Birthday starts in' : 'Next birthday in';
+
+        eyebrow.textContent   = days === 0 ? 'Almost time...' : 'Counting down for';
+        heading.textContent   = days === 0 ? 'Get Ready,' : 'Birthday of,';
+        cake.textContent      = days === 0 ? '⏳' : '🎀';
+        cdSection.style.display   = 'block';
+        bdaySection.style.display = 'none';
+      }
+    }
+
+    updateUI();
+    setInterval(updateUI, 1000);
   </script>
 </body>
 </html>
