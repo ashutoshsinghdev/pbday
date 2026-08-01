@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Paridhi 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0d0b14;
+      --card: #16111f;
+      --rose: #e8739a;
+      --lavender: #b48de8;
+      --gold: #f0c96b;
+      --text: #f0eaf8;
+      --muted: #8a7fa0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--dur) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: var(--op); transform: scale(1); }
+    }
+
+    /* Confetti */
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: fall var(--fall-dur) linear var(--fall-delay) infinite;
+      opacity: 0.85;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Main card */
+    .card {
+      position: relative;
+      z-index: 5;
+      background: var(--card);
+      border: 1px solid rgba(180, 141, 232, 0.25);
+      border-radius: 24px;
+      padding: 60px 56px 52px;
+      max-width: 560px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 80px rgba(180, 141, 232, 0.08), 0 0 160px rgba(232, 115, 154, 0.05);
+      animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .cake {
+      font-size: 72px;
+      display: block;
+      margin-bottom: 24px;
+      animation: bounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(240,201,107,0.4));
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--lavender) 0%, var(--rose) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 9vw, 4.2rem);
+      font-weight: 700;
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 60%, var(--lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 32px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose), var(--lavender));
+      border-radius: 2px;
+      margin: 0 auto 28px;
+    }
+
+    .message {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #c9bfdc;
+      margin-bottom: 36px;
+    }
+
+    .wish-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .wish {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .wish-icon { font-size: 26px; }
+    .wish-label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .from {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .from span {
+      color: var(--lavender);
+    }
+
+    /* Glow orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 340px; height: 340px; background: rgba(180,141,232,0.12); top: -100px; right: -80px; }
+    .orb-2 { width: 280px; height: 280px; background: rgba(232,115,154,0.1); bottom: -60px; left: -60px; }
+
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Confetti -->
+  <div class="confetti-wrap" id="confetti"></div>
+
+  <!-- Card -->
+  <div class="card">
+    <span class="cake">🎂</span>
+    <p class="eyebrow">Today is your day</p>
+    <h1>Happy Birthday,</h1>
+    <span class="name">Paridhi</span>
+    <div class="divider"></div>
+    <p class="message">
+      Wishing you a day as bright and beautiful as you are.<br>
+      May this year bring you endless joy, big dreams,<br>
+      and every reason to smile. 🌸
+    </p>
+    <div class="wish-row">
+      <div class="wish"><span class="wish-icon">✨</span><span class="wish-label">Magic</span></div>
+      <div class="wish"><span class="wish-icon">🌺</span><span class="wish-label">Joy</span></div>
+      <div class="wish"><span class="wish-icon">💫</span><span class="wish-label">Dreams</span></div>
+      <div class="wish"><span class="wish-icon">🎁</span><span class="wish-label">Surprises</span></div>
+    </div>
+    <p class="from">With love, <span>your bhai 💜</span></p>
+  </div>
+
+  <script>
+    // Stars
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*100}%; left:${Math.random()*100}%;
+        --dur:${(Math.random()*3+2).toFixed(1)}s;
+        --op:${(Math.random()*0.6+0.2).toFixed(2)};
+        animation-delay:${(Math.random()*4).toFixed(1)}s;
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // Confetti
+    const confettiEl = document.getElementById('confetti');
+    const colors = ['#e8739a','#b48de8','#f0c96b','#7ec8e3','#f4a261','#a8d8a8'];
+    for (let i = 0; i < 55; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `
+        left:${Math.random()*100}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        --fall-dur:${(Math.random()*4+3).toFixed(1)}s;
+        --fall-delay:${(Math.random()*6).toFixed(1)}s;
+        width:${Math.random()<0.5?8:5}px;
+        height:${Math.random()<0.5?8:14}px;
+        border-radius:${Math.random()<0.5?'50%':'2px'};
+      `;
+      confettiEl.appendChild(c);
+    }
+  </script>
+</body>
+</html>
